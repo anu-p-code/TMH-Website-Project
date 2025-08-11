@@ -1,0 +1,339 @@
+-------------------------------------------------------------------------------------------MY_SQL-------------------------------------------------------------------------------------------
+
+CONSTRAINT (CHECK Constringes) ;-
+
+create table age (id int NOT NULL, city varchar(20), age int UNIQUE, CONSTRAINT Check_Age CHECK (age >= 18 AND city = 'Delhi'));--(AND = &)
+
+insert into age values (1,'Mumbai',23);      --NOT-ACCEPTED 
+insert into age values (2,'Delhi',20);       --ACCEPTED {Because, check_Age. We have given a condition. Add only, when both conditions are satisfied("Age >= 18 & City = 'Delhi'")}
+insert into age values (3,'Tamil Nadu',19);  --NOT-ACCEPTED 
+insert into age values (4,'Delhi',18);       --ACCEPTED {Because, check_Age. We have given a condition. Add only, when both conditions are satisfied("Age >= 18 & City = 'Delhi'")}
+insert into age values (5,'Karnataka',17);   --NOT-ACCEPTED 
+insert into age values (6,'Goa',21);         --NOT-ACCEPTED 
+
+select * from age ;
+
+create table ages (id int NOT NULL, city varchar(20), age int UNIQUE, CONSTRAINT Check_Ages CHECK (age >= 18 OR city = 'Delhi'));--(OR = ||)
+
+insert into ages values (1,'Mumbai',23);      --NOT-ACCEPTED
+insert into ages values (2,'Delhi',20);       --NOT-ACCEPTED
+insert into ages values (3,'Tamil Nadu',19);  --NOT-ACCEPTED
+insert into ages values (4,'Delhi',18);       --NOT-ACCEPTED
+insert into ages values (5,'Karnataka',17);   --NOT-ACCEPTED {Because, check_Age. We have given a condition. Add only, when one condition is satisfied("Age >= 18 || City = 'Delhi'")}
+insert into ages values (6,'Goa',21);         --NOT-ACCEPTED
+
+select * from ages ;
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+select * from student where marks > 60;
+
+select * from student where city = 'mumbai';
+
+select * from student where marks > 80 AND city = 'mumbai';   --AND Operator
+
+select * from student where marks > 90 OR city = 'mumbai';    --OR Operator 
+
+select * from student where marks BETWEEN 80 and 90;          --BETWEEN Operator
+
+select * from student where city IN ('Delhi', 'Mumbai');      --IN Operator
+
+select * from student where city NOT IN ('Delhi', 'Mumbai');  --NOT IN Operator
+
+--select * from student where age > 80 LIMIT 3;     --LIMIT clause
+
+select * from student ORDER BY marks ASC;       --ORDER BY clause IN ASCENDING clause
+
+select * from student ORDER BY marks DESC;      --ORDER BY clause IN DESCENDING clasue
+
+--Aggregate function
+
+select max(marks) from student;    --max function
+
+select min(marks) from student;    --min function
+
+select avg(marks) from student;    --avg function
+
+select count(name) from student;   --count function
+
+select city from student GROUP BY city;  --GROUP BY clause
+
+--GROUP BY clause with Aggregate function
+
+select city, 
+   max(marks), 
+   min(marks), 
+   avg(marks), 
+   count(name) 
+   from student 
+   GROUP BY city 
+   ORDER BY count(name) ASC; 
+
+select city, name  from student GROUP BY city, name;   --columns that are selected in the select clause, should be written in the GROUP BY clause
+
+select grade, count(grade) from student group by grade;
+
+select city, count(rollno) from student group by city HAVING max(marks) > 90;  --HAVING clause 
+
+
+select city, marks from student where grade = 'A' GROUP BY city, marks HAVING max(marks) > 90 ORDER BY city DESC;  --GROUP BY , HAVING * ORDER BY Clause
+
+--Tabled Related Queries
+
+update student set grade = 'O' where marks = '90';   --UPDATE Queries
+
+insert into student values(105,'emanuel',12,'F','Delhi');  --INSERT Queries
+
+delete from student where marks < 33;   --DELETE Queries
+
+create table dept(                            --PRIMARY KEY(Parent class) 
+       id int PRIMARY KEY,
+	   subject VARCHAR(20)
+);
+
+insert into dept values (101,'English'); 
+insert into dept values (102,'IT'); 
+
+update dept set id = 111 where id = 101;
+
+update dept set subject = 'Math' where subject = 'IT';
+
+select * from dept;
+
+create table teacher(                         --FOREIGN KEY(Child class)
+       id int PRIMARY KEY,
+	   name VARCHAR(20),
+	   dept_id int,
+	   FOREIGN KEY (dept_id) REFERENCES dept(id)
+	   ON UPDATE CASCADE                      --It is automatically updates or deletes related rows in child tables when changes occur in the parent table.
+	   ON DELETE CASCADE
+);
+
+insert into teacher values (101,'Lisa',101); 
+insert into teacher values (102,'Tom',102); 
+insert into teacher values (103,'Eve',101);
+
+select * from teacher;
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+--Table Related Queries (Alter Queries)
+
+ALTER TABLE student                 --ADD COLUMN (SQL)
+ADD COLUMN age INT NOT NULL default 18;    
+
+ALTER TABLE student                 --DROP COLUMN (SQL)
+DROP COLUMN age ;
+
+ALTER TABLE student                 --RENAME TABLE (SQL)
+RENAME TO details;
+
+ALTER TABLE student                 --CHANGE COLUMN(rename) (SQL)    
+CHANGE COLUMN rollno id int PRIMARY KEY;
+
+ALTER TABLE student                 --MODIFY COLUMN(modifydatatype/constraints) (SQL)
+MODIFY COLUMN age varchar(10);
+
+DROP TABLE student; --It delete the database(table)
+
+TRUNCATE TABLE student; --It delete the (table)data
+
+delete from student where marks < 80;
+
+alter table student drop column grade;
+
+-----------------------JOIN Queries-------------------------------
+create table student1(
+       student_id int Primary key,
+	   name varchar(20)
+);
+
+insert into student1
+values
+(101, 'adam'),
+(102, 'bob'),
+(103, 'casey');
+
+select * from student1;
+
+create table course(
+       student_id int Primary key,
+	   course varchar(20)
+);
+
+insert into course
+values
+(102, 'english'),
+(105, 'math'),
+(103, 'science'),
+(107, 'computer science');
+
+select * from course;
+
+select *                                    --Inner Join
+from student1 as s                          --alias :- alternate name
+INNER JOIN course as c
+ON s.student_id = c.student_id;
+
+---Outer Join---
+
+select *                                    --Left Join
+from student1 as s
+LEFT JOIN course as c
+ON s.student_id = c.student_id;
+
+select *                                    --Right Join
+from student1 as s
+RIGHT JOIN course as c
+ON s.student_id = c.student_id;
+
+select *                                    --Full Join
+from student1 as s
+LEFT JOIN course as c
+ON s.student_id = c.student_id
+UNION
+select * 
+from student1 as s
+RIGHT JOIN course as c
+ON s.student_id = c.student_id;
+
+select *                                    --Left Exclusie Join
+from student1 as s
+LEFT JOIN course as c
+ON s.student_id = c.student_id
+where c.student_id IS NULL;
+
+select *                                    --Right Exclusie Join
+from student1 as s
+RIGHT JOIN course as c
+ON s.student_id = c.student_id
+where s.student_id IS NULL;
+
+select *                                    --Full Exclusie Join
+from student1 as s
+LEFT JOIN course as c
+ON s.student_id = c.student_id
+where c.student_id IS NULL
+UNION
+select * 
+from student1 as s
+RIGHT JOIN course as c
+ON s.student_id = c.student_id
+where s.student_id IS NULL;
+
+CREATE TABLE employee(                     --Self Join
+        id INT PRIMARY KEY,
+		name VARCHAR(20),
+		manager_id INT
+);
+
+INSERT INTO employee(id, name, manager_id)
+VALUES
+(101, 'adam', 103),
+(102, 'bob', 104),
+(103, 'casey', NULL),
+(104, 'donald', 103);
+
+select * from employee;
+
+select a.name as manager_name, b.name
+from employee as a
+JOIN employee as b
+ON a.id = b.manager_id;
+
+select name from employee                  --UNION :- It's used to combine two or more select statement & , it don't allow duplicate.
+UNION ALL                                  --UNION ALL :- It will show all the duplicate.
+select name from employee;
+
+-----------------------SQL Sub Queries-------------------------------
+create table students(rollno INT, name VARCHAR(20), marks INT);
+
+INSERT INTO students 
+VALUES 
+(101, 'ANIL', 78), 
+(102, 'BHUMIKA', 93), 
+(103, 'CHETAN', 85), 
+(104, 'dhruv', 96), 
+(105, 'emanuel', 92), 
+(106, 'farah', 82);
+
+select * from students;
+
+truncate table students;                                                                    --deleted the data from the table
+
+select avg(marks) from students;
+
+select name, marks from students where marks > 87 GROUP BY name, marks ORDER BY name ASC;   --Sub Queries are also knows as 'Inner query or Nested query'
+
+---------------------------------------------------------------------
+
+create table students(
+       rollno int primary key,
+	   name varchar(20),
+	   marks int
+);
+
+insert into students
+values
+(101, 'anil', 78),
+(102, 'bhumika', 93),
+(103, 'chetan', 85),
+(104, 'dhruv', 96),
+(105, 'emanuel', 92),
+(106, 'farah', 82);
+
+select * from students;
+
+select rollno
+from students 
+where rollno % 2 = 0;                     --Check, how many rollno are even in the table
+
+select name, rollno 
+from students
+where rollno IN (102, 104, 106);          --To compair a value in a list, We use IN Operator
+-----------OR------------------
+select name, rollno
+from students
+where rollno IN(
+      select rollno
+	  from students
+	  where rollno % 2 = 0); 
+
+------------------------------------------------------------------------------------------------------------------------------------
+create table student(
+       rollno int Primary Key,
+	   name varchar(20),
+	   marks int,
+	   city varchar(20)
+);
+
+insert into student
+values
+(101, 'anil', 78,'Pune'),
+(102, 'bhumika', 93,'Mumbai'),
+(103, 'chetan', 85,'Mumbai'),
+(104, 'dhruv', 96,'Delhi'),
+(105, 'emanual', 92,'Delhi'),
+(106, 'farah', 82,'Delhi');
+
+select * from student;
+
+select * from student where city = 'Delhi';                                      --Using Sub Queries by from statement
+
+select max(marks) from (select * from student where city = 'Delhi') AS temp;     --Using Sub Queries by select statement
+---------------------------------------OR-----------------------------------
+select max(marks) from student where city = 'Delhi';
+
+-----------------------------------------------------
+
+select * from students; 
+
+create VIEW view1 AS                                                           
+select rollno, name, marks from students;                                       --View is a virtual table or (temporary table) based on the result - set of an SQL statement
+
+select * from view1;
+
+select * from view1 where marks > 90;
+
+drop view view1;
+

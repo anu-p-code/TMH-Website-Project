@@ -1,0 +1,96 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="WEBSITE.image.Site1" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+    <style>
+        .header{
+            font-family: Arial, sans-serif;
+            text-align:center;
+            word-spacing:10px;
+            line-height:1.3;
+            color:#073d89;
+            background-color:white;
+        }
+        .nav{
+            font-family: Arial, sans-serif;
+            background-color:#073d89;
+            text-align:center;
+            height: 28px;
+            width:100%;
+            padding:10px;
+        }
+        .nav a{                     /*<asp:HyperLink ID></asp :HyperLink> is being used as anchor in palce of <a>tag*/
+            margin:0 15px;
+            text-decoration:none;
+            padding:5px 10px;
+            font-size:medium;
+            color:white;
+            border:none;
+            display:inline-block;
+        }
+        .nav a:hover{
+            background-color:white;
+            color: #20b2aa;
+        }
+        .nav .active{
+            background-color:#20b2aa;
+            color:white;
+            font-weight:bold;
+            border-radius:5px;
+            pointer-events:none;
+        }
+        .footer{
+            font-family: Arial, sans-serif;
+            text-align:center;
+            color:white;
+            padding:10px;
+            width:100%;
+            background-color:#073d89;
+        }
+      
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div>
+
+        <div class="header">
+
+            <h1 style="height: 117px; width:100%;">
+                <asp:Image ID="Image3" runat="server" ImageAlign="Left" Height="117px" Width="147px" ImageUrl="~/image/lojo.jpeg" />
+                <asp:Image ID="Image2" runat="server" ImageAlign="Right" Height="117px" Width="147px" ImageUrl="~/image/tmh.jpg"/>
+                <asp:Label ID="Label1" runat="server" Text="Tata Memorial Centre" Font-Bold="True" Font-Size="XX-Large"></asp:Label>
+                <br />
+                <asp:Label ID="Label2" runat="server" Text="A Grant-in-Aid Institution Under Department of Atomic Energy, Goverment of India" Font-Bold="True" Font-Size="X-Large"></asp:Label>
+                <br />
+
+            </h1>
+
+        </div>
+        
+        <div class="nav"> 
+                     
+            <asp:HyperLink ID="HyperLink1" runat="server" NavigateUrl="~/Home.aspx">Home</asp:HyperLink>
+            <asp:HyperLink ID="HyperLink2" runat="server" NavigateUrl="~/Create_Note.aspx">Create Note</asp:HyperLink>
+            <asp:HyperLink ID="HyperLink3" runat="server" NavigateUrl="~/Member_Master.aspx">Member Master</asp:HyperLink>
+            <asp:HyperLink ID="HyperLink4" runat="server" NavigateUrl="~/Transfer_Request_Form.aspx">Transfer Request Form</asp:HyperLink>
+            <asp:HyperLink ID="HyperLink5" runat="server" NavigateUrl="~/Login_In.aspx">Log-Out</asp:HyperLink>
+       </div>   
+               
+        <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+        
+        </asp:ContentPlaceHolder>
+
+        <div class="footer">
+
+            <asp:Label ID="Label4" runat="server" Text="TMH Website Created in 26 - March - 2025"></asp:Label>
+
+        </div>
+
+    </div>
+    </form>
+</body>
+</html>
+
